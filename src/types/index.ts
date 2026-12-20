@@ -59,6 +59,7 @@ export interface PortfolioItem {
   technologies: string[];
   demoUrl?: string;
   image?: string;
+  images?: string[];
   verified: boolean;
 }
 
