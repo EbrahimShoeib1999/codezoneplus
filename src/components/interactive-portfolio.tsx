@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Locale, PortfolioItem } from "@/types";
 import { isRtl } from "@/lib/i18n";
 import { Reveal } from "@/components/reveal";
@@ -21,8 +22,55 @@ interface InteractivePortfolioProps {
   locale: Locale;
 }
 
+/** Real product screenshots when we have them; falls back to the drawn mockup if a file is missing. */
+function RealShots({ images, locale, fallback }: { images: string[]; locale: Locale; fallback: React.ReactNode }) {
+  const [failed, setFailed] = React.useState(false);
+  if (failed) return <>{fallback}</>;
+  const frame =
+    "relative w-full overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#14181F]";
+  return (
+    <div className="space-y-3">
+      <div className={frame}>
+        <Image
+          src={images[0]}
+          alt={locale === "ar" ? "شاشة حقيقية من النظام" : "Real product screen"}
+          width={1200}
+          height={750}
+          sizes="(max-width: 768px) 100vw, 50vw"
+          className="w-full h-auto"
+          onError={() => setFailed(true)}
+        />
+      </div>
+      {images.length > 1 && (
+        <div className="grid grid-cols-2 gap-3">
+          {images.slice(1, 3).map((src) => (
+            <div key={src} className={frame}>
+              <Image
+                src={src}
+                alt={locale === "ar" ? "شاشة حقيقية من النظام" : "Real product screen"}
+                width={600}
+                height={400}
+                sizes="25vw"
+                className="w-full h-auto"
+                onError={() => setFailed(true)}
+              />
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function ProjectPreview({ slug, locale, images }: { slug: string; locale: Locale; images?: string[] }) {
+  if (images && images.length > 0) {
+    return <RealShots images={images} locale={locale} fallback={<MockPreview slug={slug} locale={locale} />} />;
+  }
+  return <MockPreview slug={slug} locale={locale} />;
+}
+
 /** Distinct, honest UI mockups per project (no fabricated client screenshots). */
-function ProjectPreview({ slug, locale }: { slug: string; locale: Locale }) {
+function MockPreview({ slug, locale }: { slug: string; locale: Locale }) {
   const lime = "#A3E635";
   const panel = "rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#14181F]";
   const bar = "rounded bg-neutral-200 dark:bg-neutral-700";
@@ -155,7 +203,7 @@ export function InteractivePortfolio({ items, locale }: InteractivePortfolioProp
                     featured ? "lg:w-1/2 lg:border-b-0 lg:border-e" : ""
                   }`}
                 >
-                  <ProjectPreview slug={item.slug} locale={locale} />
+                  <ProjectPreview slug={item.slug} locale={locale} images={item.images} />
                 </div>
 
                 {/* Project Body */}
