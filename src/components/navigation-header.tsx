@@ -276,7 +276,7 @@ export function NavigationHeader({ locale }: { locale: Locale }) {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden cz-slide-in fixed inset-x-0 top-20 bg-white/95 dark:bg-[#0B0F12]/95 backdrop-blur-2xl border-b border-neutral-200 dark:border-[#A3E635]/25 shadow-2xl p-6 max-h-[calc(100vh-5rem)] overflow-y-auto">
+        <div className="lg:hidden cz-slide-in fixed inset-x-0 top-20 z-[60] bg-white dark:bg-[#0B0F12] border-b border-neutral-200 dark:border-[#A3E635]/25 shadow-2xl p-6 max-h-[calc(100vh-5rem)] overflow-y-auto overscroll-contain">
           <nav className="flex flex-col gap-1.5" aria-label="Mobile Navigation">
             {navLinks.map((link) => {
               const isActive =
