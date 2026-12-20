@@ -99,6 +99,11 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
         "Throughput analytics on popular dishes and average preparation intervals.",
       ],
     },
+    images: [
+      "/images/portfolio/pos-cashier-tables.webp",
+      "/images/portfolio/pos-products.webp",
+      "/images/portfolio/pos-approvals.webp",
+    ],
     technologies: ["Next.js", "Node.js", "WebSockets", "Tailwind CSS", "PostgreSQL"],
     verified: true,
   },
