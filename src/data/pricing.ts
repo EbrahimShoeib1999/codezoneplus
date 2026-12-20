@@ -595,8 +595,8 @@ export const MARKET_COMPARISON = [
     provider: { ar: "CODE ZONE PLUS", en: "CODE ZONE PLUS" },
     pricing: { ar: "سعر عادل وواقعي للسوق", en: "Realistic & Fair Market Pricing" },
     pros: {
-      ar: "كود مخصص 100% بدون قوالب بطيئة، سرعة استثنائية، تسليم كامل للكود المصدري، تواصل مباشر مع المطور، ودعم فني حقيقي.",
-      en: "100% custom-written code, peak performance, complete repository ownership, direct senior engineer communication, and clear guarantees.",
+      ar: "كود مخصص 100% بدون قوالب بطيئة، سرعة استثنائية، تسليم كامل للكود المصدري، تواصل مباشر مع المطور، ودعم فني حقيقي",
+      en: "100% custom-written code, peak performance, complete repository ownership, direct senior engineer communication, and clear guarantees",
     },
     cons: {
       ar: "نقبل عدداً محدوداً من المشاريع في وقت واحد لضمان أعلى معايير الجودة.",

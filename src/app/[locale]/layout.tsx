@@ -73,10 +73,11 @@ export async function generateMetadata({
       type: "website",
       images: [
         {
-          url: "/images/logo.jpeg",
+          url: "/images/og-image.jpg",
           width: 1200,
-          height: 400,
+          height: 630,
           alt: `${COMPANY.name} - ${COMPANY.tagline}`,
+          type: "image/jpeg",
         },
       ],
     },
@@ -84,7 +85,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: ["/images/logo.jpeg"],
+      images: ["/images/og-image.jpg"],
     },
     robots: {
       index: true,
